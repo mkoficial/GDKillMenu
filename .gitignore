@@ -1,0 +1,11 @@
+build/
+build-*/
+.vs/
+.vscode/
+.idea/
+.cache/
+cmake-build-*/
+compile_commands.json
+*.geode
+*.user
+.DS_Store

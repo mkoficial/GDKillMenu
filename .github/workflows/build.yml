@@ -1,0 +1,96 @@
+name: Build Kill Menu (.geode)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - name: Windows
+            os: windows-latest
+            target: Win64
+          - name: Android32
+            os: ubuntu-latest
+            target: Android32
+          - name: Android64
+            os: ubuntu-latest
+            target: Android64
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # `sdk: given` => usa a versao do Geode declarada no mod.json (v6.1.0).
+      # O cache de dependencias (CPM) e do compilador (sccache) e gerenciado pela action.
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: given
+          combine: true
+          target: ${{ matrix.config.target }}
+          use-cpm-cache: true
+          build-config: Release
+
+      - name: Log produced files
+        if: always()
+        shell: bash
+        run: |
+          echo "### Build ${{ matrix.config.name }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Target: ${{ matrix.config.target }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Output dir: ${{ steps.build.outputs.build-output }}" >> "$GITHUB_STEP_SUMMARY"
+          ls -la "${{ steps.build.outputs.build-output }}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || true
+
+  package:
+    name: Package .geode (Windows + Android)
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+
+      - name: Log combined output
+        shell: bash
+        run: |
+          echo "### Combined .geode" >> "$GITHUB_STEP_SUMMARY"
+          ls -la "${{ steps.combine.outputs.build-output }}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Kill-Menu-geode
+          path: ${{ steps.combine.outputs.build-output }}/*.geode
+          if-no-files-found: error
+
+      - name: Collect files for release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          mkdir -p release-files
+          cp "${{ steps.combine.outputs.build-output }}"/*.geode release-files/
+
+      - name: Attach .geode to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-files/*.geode
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
