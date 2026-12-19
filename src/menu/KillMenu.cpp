@@ -88,7 +88,7 @@ bool KillMenu::init() {
     m_mainLayer->addChild(listBg, 1);
 
     m_list = ScrollLayer::create(CCSize{m_w - 30.f, listH});
-    m_list->setPosition({15.f, 12.f});
+    m_list->setPosition({m_w / 2.f, 12.f + listH / 2.f});
     m_mainLayer->addChild(m_list, 5);
 
     this->rebuildList();
