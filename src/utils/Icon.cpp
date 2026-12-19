@@ -31,10 +31,8 @@ namespace {
     std::string scanCache() {
         auto cache = CCSpriteFrameCache::get();
         if (!cache || !cache->m_pSpriteFrames) return {};
-        CCDictElement* el = nullptr;
-        CCDICT_FOREACH(cache->m_pSpriteFrames, el) {
-            const char* raw = el->getStrKey();
-            if (!raw) continue;
+        for (auto [raw, frame] : CCDictionaryExt<std::string, CCSpriteFrame*>(cache->m_pSpriteFrames)) {
+            if (!frame) continue;
             std::string low = raw;
             std::transform(low.begin(), low.end(), low.begin(), [](unsigned char c) { return std::tolower(c); });
             if (low.find("death") != std::string::npos && low.find("track") != std::string::npos) {
