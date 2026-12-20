@@ -9,7 +9,11 @@
 
 namespace km {
 
-enum class Category : int { Player = 0, Bypass, Visual, Creator, QoL, Count };
+enum class Category : int {
+    Player = 0, Bypass, Visual, Creator, QoL,
+    Category1, Category2, Category3, Category4,
+    Count
+};
 
 enum class Status : int {
     Active,        // implementado com bindings validados
@@ -27,6 +31,11 @@ enum class H : int {
     FPSBypass, ShowFPS, CustomHitboxColors,
     // Creator / Editor
     VerifyHack, SmoothEditor, ZoomBypass, KeepGrid, HideEditorUI,
+    // Template categories: generic disabled slots for future implementations.
+    Category1Hack1, Category1Hack2, Category1Hack3, Category1Hack4,
+    Category2Hack1, Category2Hack2, Category2Hack3, Category2Hack4,
+    Category3Hack1, Category3Hack2, Category3Hack3, Category3Hack4,
+    Category4Hack1, Category4Hack2, Category4Hack3, Category4Hack4,
     Count
 };
 
@@ -123,6 +132,40 @@ inline constexpr HackInfo kHacks[] = {
      Category::Creator, Status::Experimental, nullptr, nullptr},
     {H::HideEditorUI, "hide_editor_ui", "Hide Editor UI", "Esconde a UI do editor (nao persiste).",
      Category::Creator, Status::Active, nullptr, nullptr},
+
+    // ---------------- Template categories ----------------
+    {H::Category1Hack1, "category_1_hack_1", "Hack 1", "Template para programar um hack.",
+     Category::Category1, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category1Hack2, "category_1_hack_2", "Hack 2", "Template para programar um hack.",
+     Category::Category1, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category1Hack3, "category_1_hack_3", "Hack 3", "Template para programar um hack.",
+     Category::Category1, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category1Hack4, "category_1_hack_4", "Hack 4", "Template para programar um hack.",
+     Category::Category1, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category2Hack1, "category_2_hack_1", "Hack 1", "Template para programar um hack.",
+     Category::Category2, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category2Hack2, "category_2_hack_2", "Hack 2", "Template para programar um hack.",
+     Category::Category2, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category2Hack3, "category_2_hack_3", "Hack 3", "Template para programar um hack.",
+     Category::Category2, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category2Hack4, "category_2_hack_4", "Hack 4", "Template para programar um hack.",
+     Category::Category2, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category3Hack1, "category_3_hack_1", "Hack 1", "Template para programar um hack.",
+     Category::Category3, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category3Hack2, "category_3_hack_2", "Hack 2", "Template para programar um hack.",
+     Category::Category3, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category3Hack3, "category_3_hack_3", "Hack 3", "Template para programar um hack.",
+     Category::Category3, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category3Hack4, "category_3_hack_4", "Hack 4", "Template para programar um hack.",
+     Category::Category3, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category4Hack1, "category_4_hack_1", "Hack 1", "Template para programar um hack.",
+     Category::Category4, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category4Hack2, "category_4_hack_2", "Hack 2", "Template para programar um hack.",
+     Category::Category4, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category4Hack3, "category_4_hack_3", "Hack 3", "Template para programar um hack.",
+     Category::Category4, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
+    {H::Category4Hack4, "category_4_hack_4", "Hack 4", "Template para programar um hack.",
+     Category::Category4, Status::Pending, "Template inativo: implemente o hack antes de habilita-lo.", nullptr},
 };
 
 constexpr bool hackTableOrderOk() {
@@ -143,6 +186,10 @@ inline const char* categoryName(Category c) {
         case Category::Visual: return "Visual";
         case Category::Creator: return "Creator";
         case Category::QoL: return "QoL";
+        case Category::Category1: return "Categoria 1";
+        case Category::Category2: return "Categoria 2";
+        case Category::Category3: return "Categoria 3";
+        case Category::Category4: return "Categoria 4";
         default: return "?";
     }
 }

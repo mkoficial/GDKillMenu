@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # `sdk: given` => usa a versao do Geode declarada no mod.json (v6.1.0).
+      # `sdk: given` => usa a versao do Geode declarada no mod.json (6.1.0).
       # O cache de dependencias (CPM) e do compilador (sccache) e gerenciado pela action.
       - name: Build the mod
         id: build

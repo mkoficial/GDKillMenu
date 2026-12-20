@@ -62,10 +62,17 @@ bool KillMenu::init() {
     s_instance = this;
     this->setTitle("Kill Menu", "goldFont.fnt", .75f, 18.f);
 
-    // Fileira de abas no topo
+    // Abas horizontais: a ScrollLayer recorta o excedente e permite arrastar a fileira.
+    m_tabScroll = ScrollLayer::create(CCSize{m_w - 40.f, 32.f}, true, false);
+    m_tabScroll->setPosition({m_w / 2.f, m_h - 48.f});
+    m_tabScroll->setStealingTouches(true);
+    m_tabScroll->setCancelTouchLimit(8.f);
+    m_mainLayer->addChild(m_tabScroll, 60);
+
     m_tabMenu = CCMenu::create();
-    m_tabMenu->setPosition({0.f, 0.f});
-    m_mainLayer->addChild(m_tabMenu, 60);
+    m_tabMenu->setAnchorPoint(CCPointZero);
+    m_tabMenu->setPosition(CCPointZero);
+    m_tabScroll->m_contentLayer->addChild(m_tabMenu);
     this->rebuildTabs();
 
     // Busca / filtro
@@ -88,7 +95,7 @@ bool KillMenu::init() {
     m_mainLayer->addChild(listBg, 1);
 
     m_list = ScrollLayer::create(CCSize{m_w - 30.f, listH});
-    m_list->setPosition({15.f, 12.f});
+    m_list->setPosition({m_w / 2.f, 12.f + listH / 2.f});
     m_mainLayer->addChild(m_list, 5);
 
     this->rebuildList();
@@ -98,17 +105,31 @@ bool KillMenu::init() {
 void KillMenu::rebuildTabs() {
     m_tabMenu->removeAllChildrenWithCleanup(true);
     int count = static_cast<int>(Category::Count);
-    float spacing = (m_w - 40.f) / static_cast<float>(count);
     bool searching = !m_query.empty();
+    float maxButtonHeight = 0.f;
+    float x = 8.f;
+    std::vector<CCMenuItemSpriteExtra*> buttons;
     for (int i = 0; i < count; ++i) {
         bool active = (i == m_tab) && !searching;
         auto spr = ButtonSprite::create(categoryName(static_cast<Category>(i)), "bigFont.fnt",
-                                        active ? "GJ_button_01.png" : "GJ_button_04.png", .55f);
+                                        active ? "GJ_button_01.png" : "GJ_button_04.png", .48f);
         auto btn = CCMenuItemSpriteExtra::create(spr, nullptr, this, menu_selector(KillMenu::onTab));
         btn->setTag(i);
-        btn->setPosition({20.f + spacing * (static_cast<float>(i) + .5f), m_h - 48.f});
+        float buttonWidth = btn->getContentWidth();
+        maxButtonHeight = std::max(maxButtonHeight, btn->getContentHeight());
+        btn->setPosition({x + buttonWidth / 2.f, 0.f});
         m_tabMenu->addChild(btn);
+        buttons.push_back(btn);
+        x += buttonWidth + 8.f;
     }
+
+    float tabHeight = maxButtonHeight + 8.f;
+    m_tabScroll->setContentSize({m_w - 40.f, tabHeight});
+    m_tabScroll->setPosition({m_w / 2.f, m_h - 32.f - tabHeight / 2.f});
+    float contentWidth = std::max(m_tabScroll->getContentWidth(), x);
+    m_tabScroll->m_contentLayer->setContentSize({contentWidth, tabHeight});
+    m_tabMenu->setContentSize({contentWidth, tabHeight});
+    for (auto button : buttons) button->setPositionY(tabHeight / 2.f);
 }
 
 bool KillMenu::matchesQuery(HackInfo const& hi) const {

@@ -1,5 +1,5 @@
 {
-	"geode": "v6.1.0",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091"
@@ -10,5 +10,11 @@
 	"developer": "MikeFox",
 	"description": "Mod menu estilo Eclipse com abas em fileira no topo, botao flutuante (icone do Death Tracker) e modulos de Player, Bypass, Visual, Creator e QoL.",
 	"repository": "https://github.com/mkoficial/GDKillMenu",
-	"tags": ["interface", "utility", "gameplay"]
+	"tags": ["interface", "utility", "gameplay"],
+	"resources": {
+		"sprites": [
+			"resources/km_button_green.png",
+			"resources/km_button_gray.png"
+		]
+	}
 }

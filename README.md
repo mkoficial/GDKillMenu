@@ -2,7 +2,7 @@
 
 Mod menu para **Geometry Dash 2.2091** feito com o **Geode SDK v6.1.0**, com suporte a **Windows (PC)** e **Android** (32 e 64 bits).
 
-Inspirado no Eclipse Menu, mas com **categorias em fileira na parte superior** (abas horizontais, tocaveis no celular e clicaveis no PC) e um **botao flutuante** que usa a textura nativa do **Death Tracker** do proprio GD 2.2091.
+Inspirado no Eclipse Menu, mas com **categorias em uma fileira horizontal arrastavel** (abas tocaveis no celular e clicaveis no PC; as abas fora da area visivel ficam recortadas) e um **botao flutuante** que usa a textura nativa do **Death Tracker** do proprio GD 2.2091.
 
 - ID do mod: `mikefox.kill_menu`
 - GD: `2.2091` (win + android) | Geode: `v6.1.0`
@@ -21,6 +21,7 @@ A aba **QoL** tem: botao flutuante (mostrar, esconder em niveis, tamanho, opacid
 No celular o botao **sempre reaparece no menu principal**, mesmo que voce o esconda, para nunca perder o acesso ao menu.
 
 Toda a configuracao (hacks, valores, posicao do botao) e salva automaticamente via `Mod::setSavedValue`.
+Os botoes usam as texturas originais do jogo; as imagens personalizadas ficam em `resources/` para ajustes futuros.
 
 ## Status dos hacks no GD 2.2091
 
@@ -65,6 +66,10 @@ Legenda: **Ativo** = implementado com bindings validados | **Experimental** = im
 | Keep Grid on Playtest | Experimental | `LevelEditorLayer::onPlaytest` |
 | Hide Editor UI | Ativo | `EditorUI::showUI` (nao persiste entre sessoes) |
 | Smooth Editor, Zoom Bypass | Pendente | ver `TODO.md` |
+
+### Categorias de template
+
+As abas **Categoria 1** a **Categoria 4** tem quatro slots genericos cada (`Hack 1` a `Hack 4`), todos pendentes e desativados ate receberem uma implementacao. Para personaliza-los, edite os nomes em `categoryName` e os campos `name`, `desc` e `key` das entradas correspondentes em `src/utils/Hacks.hpp`; implemente os hooks em `src/hacks/` e so mude o status para `Active` quando estiverem prontos.
 
 > Observacao sobre o botao: a textura do Death Tracker e resolvida em runtime (candidatos conhecidos -> varredura do `CCSpriteFrameCache` -> "aprendida" a partir do botao do Death Tracker na tela de niveis). Se nada for encontrado, um circulo verde nativo com um "K" e usado, sem quebrar o build nem o jogo.
 
