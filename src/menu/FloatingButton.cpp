@@ -78,7 +78,7 @@ void FloatingButton::buildIcon() {
         // Fallback seguro: circulo verde nativo + "K". Nunca quebra se o frame do Death Tracker variar.
         auto holder = CCNode::create();
         holder->setContentSize({kSize, kSize});
-        if (auto bg = CCSprite::createWithSpriteFrameName("GJ_button_01.png")) {
+        if (auto bg = CCSprite::create("km_button_green.png"_spr)) {
             float biggest = std::max(bg->getContentWidth(), bg->getContentHeight());
             if (biggest > 0.f) bg->setScale(kSize / biggest);
             bg->setPosition({kSize / 2.f, kSize / 2.f});

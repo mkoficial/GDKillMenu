@@ -21,6 +21,7 @@ A aba **QoL** tem: botao flutuante (mostrar, esconder em niveis, tamanho, opacid
 No celular o botao **sempre reaparece no menu principal**, mesmo que voce o esconda, para nunca perder o acesso ao menu.
 
 Toda a configuracao (hacks, valores, posicao do botao) e salva automaticamente via `Mod::setSavedValue`.
+Os botoes usam as texturas personalizadas `resources/km_button_green.png` e `resources/km_button_gray.png`; os textos continuam usando as fontes originais do jogo.
 
 ## Status dos hacks no GD 2.2091
 
