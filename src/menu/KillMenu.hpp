@@ -32,6 +32,7 @@ protected:
     int m_tab = 0;
     std::string m_query;
 
+    geode::ScrollLayer* m_tabScroll = nullptr;
     cocos2d::CCMenu* m_tabMenu = nullptr;
     geode::TextInput* m_search = nullptr;
     geode::ScrollLayer* m_list = nullptr;

@@ -2,7 +2,7 @@
 
 Mod menu para **Geometry Dash 2.2091** feito com o **Geode SDK v6.1.0**, com suporte a **Windows (PC)** e **Android** (32 e 64 bits).
 
-Inspirado no Eclipse Menu, mas com **categorias em abas na parte superior** (tocaveis no celular e clicaveis no PC) e um **botao flutuante** que usa a textura nativa do **Death Tracker** do proprio GD 2.2091.
+Inspirado no Eclipse Menu, mas com **categorias em uma fileira horizontal arrastavel** (abas tocaveis no celular e clicaveis no PC; as abas fora da area visivel ficam recortadas) e um **botao flutuante** que usa a textura nativa do **Death Tracker** do proprio GD 2.2091.
 
 - ID do mod: `mikefox.kill_menu`
 - GD: `2.2091` (win + android) | Geode: `v6.1.0`

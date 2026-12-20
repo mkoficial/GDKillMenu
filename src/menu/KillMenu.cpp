@@ -21,7 +21,6 @@ namespace {
     // Codigos dos steppers fora da tabela de hacks (botao flutuante)
     constexpr int kStepButtonScale = kHackCount + 0;
     constexpr int kStepButtonOpacity = kHackCount + 1;
-    constexpr int kTabsPerRow = 5;
 }
 
 KillMenu* KillMenu::create() {
@@ -63,19 +62,22 @@ bool KillMenu::init() {
     s_instance = this;
     this->setTitle("Kill Menu", "goldFont.fnt", .75f, 18.f);
 
-    // Fileira de abas no topo
-    m_tabMenu = CCMenu::create();
-    m_tabMenu->setPosition({0.f, 0.f});
-    m_mainLayer->addChild(m_tabMenu, 60);
-    this->rebuildTabs();
+    // Abas horizontais: a ScrollLayer recorta o excedente e permite arrastar a fileira.
+    m_tabScroll = ScrollLayer::create(CCSize{m_w - 40.f, 32.f}, true, false);
+    m_tabScroll->setPosition({m_w / 2.f, m_h - 48.f});
+    m_tabScroll->setStealingTouches(true);
+    m_tabScroll->setCancelTouchLimit(8.f);
+    m_mainLayer->addChild(m_tabScroll, 60);
 
-    int categoryCount = static_cast<int>(Category::Count);
-    int tabRows = (categoryCount + kTabsPerRow - 1) / kTabsPerRow;
-    float extraTabRows = static_cast<float>(tabRows - 1);
+    m_tabMenu = CCMenu::create();
+    m_tabMenu->setAnchorPoint(CCPointZero);
+    m_tabMenu->setPosition(CCPointZero);
+    m_tabScroll->m_contentLayer->addChild(m_tabMenu);
+    this->rebuildTabs();
 
     // Busca / filtro
     m_search = TextInput::create(m_w * .6f, "Buscar hack...", "chatFont.fnt");
-    m_search->setPosition({m_w / 2.f, m_h - 80.f - extraTabRows * 32.f});
+    m_search->setPosition({m_w / 2.f, m_h - 80.f});
     m_search->setCallback([this](std::string const& value) {
         m_query = value;
         this->rebuildTabs();
@@ -84,7 +86,7 @@ bool KillMenu::init() {
     m_mainLayer->addChild(m_search, 60);
 
     // Fundo + lista rolavel
-    float listH = m_h - 108.f - extraTabRows * 50.f;
+    float listH = m_h - 108.f;
     auto listBg = CCScale9Sprite::create("square02b_001.png", {0.f, 0.f, 80.f, 80.f});
     listBg->setContentSize({m_w - 22.f, listH + 8.f});
     listBg->setColor({0, 0, 0});
@@ -104,19 +106,23 @@ void KillMenu::rebuildTabs() {
     m_tabMenu->removeAllChildrenWithCleanup(true);
     int count = static_cast<int>(Category::Count);
     bool searching = !m_query.empty();
+    float tabHeight = m_tabScroll->getContentHeight();
+    float x = 8.f;
     for (int i = 0; i < count; ++i) {
-        int row = i / kTabsPerRow;
-        int column = i % kTabsPerRow;
-        int rowCount = std::min(kTabsPerRow, count - row * kTabsPerRow);
-        float spacing = (m_w - 40.f) / static_cast<float>(rowCount);
         bool active = (i == m_tab) && !searching;
         auto spr = ButtonSprite::create(categoryName(static_cast<Category>(i)), "bigFont.fnt",
                                         active ? "GJ_button_01.png" : "GJ_button_04.png", .55f);
         auto btn = CCMenuItemSpriteExtra::create(spr, nullptr, this, menu_selector(KillMenu::onTab));
         btn->setTag(i);
-        btn->setPosition({20.f + spacing * (static_cast<float>(column) + .5f), m_h - 48.f - row * 28.f});
+        float buttonWidth = btn->getContentWidth();
+        btn->setPosition({x + buttonWidth / 2.f, tabHeight / 2.f});
         m_tabMenu->addChild(btn);
+        x += buttonWidth + 8.f;
     }
+
+    float contentWidth = std::max(m_tabScroll->getContentWidth(), x);
+    m_tabScroll->m_contentLayer->setContentSize({contentWidth, tabHeight});
+    m_tabMenu->setContentSize({contentWidth, tabHeight});
 }
 
 bool KillMenu::matchesQuery(HackInfo const& hi) const {
