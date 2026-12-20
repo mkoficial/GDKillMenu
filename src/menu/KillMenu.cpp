@@ -112,7 +112,7 @@ void KillMenu::rebuildTabs() {
     for (int i = 0; i < count; ++i) {
         bool active = (i == m_tab) && !searching;
         auto spr = ButtonSprite::create(categoryName(static_cast<Category>(i)), "bigFont.fnt",
-                                        active ? "km_button_green.png"_spr : "km_button_gray.png"_spr, .48f);
+                                        active ? "GJ_button_01.png" : "GJ_button_04.png", .48f);
         auto btn = CCMenuItemSpriteExtra::create(spr, nullptr, this, menu_selector(KillMenu::onTab));
         btn->setTag(i);
         float buttonWidth = btn->getContentWidth();
@@ -203,7 +203,7 @@ void KillMenu::rebuildList() {
             n->setScale(.4f);
             n->setPosition({14.f, y});
             c->addChild(n, 2);
-            auto spr = ButtonSprite::create("Resetar", "bigFont.fnt", "km_button_gray.png"_spr, .5f);
+            auto spr = ButtonSprite::create("Resetar", "bigFont.fnt", "GJ_button_04.png", .5f);
             auto btn = CCMenuItemSpriteExtra::create(spr, nullptr, this, menu_selector(KillMenu::onResetButton));
             btn->setPosition({m_rowW - 60.f, y});
             m->addChild(btn);
@@ -219,7 +219,7 @@ void KillMenu::rebuildList() {
             float step = std::min(82.f, (m_rowW - 110.f) / static_cast<float>(count));
             for (int i = 0; i < count; ++i) {
                 auto spr = ButtonSprite::create(presets::name(static_cast<presets::Preset>(i)), "bigFont.fnt",
-                                                "km_button_green.png"_spr, .45f);
+                                                "GJ_button_01.png", .45f);
                 auto btn = CCMenuItemSpriteExtra::create(spr, nullptr, this, menu_selector(KillMenu::onPreset));
                 btn->setTag(i);
                 btn->setPosition({100.f + step * (static_cast<float>(i) + .5f), y});
@@ -270,7 +270,7 @@ void KillMenu::addRowBg(CCNode* content, float cy, GLubyte opacity) {
 }
 
 void KillMenu::addStepper(CCMenu* menu, float cy, int idx, ValueSpec const& spec, float value) {
-    auto minusSpr = ButtonSprite::create("-", "bigFont.fnt", "km_button_gray.png"_spr, .6f);
+    auto minusSpr = ButtonSprite::create("-", "bigFont.fnt", "GJ_button_04.png", .6f);
     auto minus = CCMenuItemSpriteExtra::create(minusSpr, nullptr, this, menu_selector(KillMenu::onStep));
     minus->setTag(idx * 2);
     minus->setPosition({m_rowW - 104.f, cy});
@@ -282,7 +282,7 @@ void KillMenu::addStepper(CCMenu* menu, float cy, int idx, ValueSpec const& spec
     menu->addChild(label);
     m_valueLabels[idx] = label;
 
-    auto plusSpr = ButtonSprite::create("+", "bigFont.fnt", "km_button_gray.png"_spr, .6f);
+    auto plusSpr = ButtonSprite::create("+", "bigFont.fnt", "GJ_button_04.png", .6f);
     auto plus = CCMenuItemSpriteExtra::create(plusSpr, nullptr, this, menu_selector(KillMenu::onStep));
     plus->setTag(idx * 2 + 1);
     plus->setPosition({m_rowW - 24.f, cy});
